@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<title>Сандык анализ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+ --bg:#050b14;
+ --card:#0e1c2f;
+ --neon:#00f7ff;
+ --soft:#b9f3ff;
+}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Segoe UI, Arial, sans-serif;
+}
+body{
+ background:radial-gradient(circle at top,#0d2440,var(--bg));
+ color:#fff;
+}
+header{
+ padding:90px 20px;
+ text-align:center;
+}
+header h1{
+ font-size:60px;
+ color:var(--neon);
+ text-shadow:0 0 25px var(--neon);
+}
+header p{
+ font-size:22px;
+ opacity:.85;
+ margin-top:10px;
+}
+section{
+ max-width:1200px;
+ margin:50px auto;
+ padding:40px;
+ background:var(--card);
+ border-radius:22px;
+ box-shadow:0 0 45px rgba(0,247,255,.15);
+}
+h2{
+ color:var(--neon);
+ margin-bottom:15px;
+}
+ul{
+ margin-left:20px;
+ margin-top:10px;
+}
+li{
+ margin-bottom:8px;
+ color:var(--soft);
+}
+.buttons{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+ margin-top:25px;
+}
+button{
+ padding:16px;
+ border:none;
+ border-radius:14px;
+ background:linear-gradient(135deg,var(--neon),#00b4cc);
+ color:#000;
+ font-size:16px;
+ cursor:pointer;
+ transition:.3s;
+}
+button:hover{
+ transform:translateY(-4px);
+ box-shadow:0 0 25px var(--neon);
+}
+.info{
+ margin-top:30px;
+ display:none;
+ animation:fade .5s ease;
+}
+@keyframes fade{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1}
+}
+.info p{
+ margin-bottom:12px;
+ line-height:1.7;
+ color:var(--soft);
+}
+footer{
+ text-align:center;
+ padding:30px;
+ opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Сандык анализ</h1>
+<p>Математикалык эсептөөлөрдүн заманбап ыкмасы</p>
+</header>
+
+<section>
+<h2>Сандык анализ деген эмне?</h2>
+
+<p>
+<strong>Сандык анализ</strong> — бул математиканын бөлүмү, анда маселелер
+<strong>сандык (жуурма) ыкмалар</strong> менен чечилет.
+Так аналитикалык чечимин табуу кыйын же мүмкүн болбогон учурларда колдонулат.
+</p>
+
+<h3 style="margin-top:20px;color:#00f7ff;">Сандык анализдин негизги максаттары</h3>
+<ul>
+  <li>Функциянын маанисин жуурмалоо</li>
+  <li>Теңдемелерди жана теңдемелер системаларын чечүү</li>
+  <li>Интегралдарды сандык эсептөө</li>
+  <li>Туундуларды сандык табуу</li>
+  <li>Каталарды баалоо жана туруктуулукту талдоо</li>
+</ul>
+</section>
+
+<section>
+<h2>Сандык анализ кайсы тармактарда колдонулат?</h2>
+
+<div class="buttons">
+<button onclick="show('physics')">Физика</button>
+<button onclick="show('engineering')">Инженерия</button>
+<button onclick="show('economy')">Экономика</button>
+<button onclick="show('it')">IT жана жасалма интеллект</button>
+</div>
+
+<div class="info" id="info"></div>
+</section>
+
+<footer>
+© 2026 | Сандык анализ боюнча веб-презентация
+</footer>
+
+<script>
+function show(type){
+ let info=document.getElementById("info");
+ info.style.display="block";
+
+ if(type==="physics"){
+  info.innerHTML=`
+  <h3>Физикада колдонулушу</h3>
+  <p>
+  Сандык анализ физикада температуранын өзгөрүшүн,
+  жылуулук өткөрүүнү, басымды жана кыймылды эсептөөдө колдонулат.
+  </p>
+  <p>
+  Дифференциалдык теңдемелер көбүнчө
+  сандык ыкмалар аркылуу жакындатылып чечилет.
+  </p>`;
+ }
+
+ if(type==="engineering"){
+  info.innerHTML=`
+  <h3>Инженерияда колдонулушу</h3>
+  <p>
+  Инженерияда сандык анализ көпүрө, имарат,
+  машиналардын бөлүктөрүнө түшкөн күчтөрдү эсептөөдө колдонулат.
+  </p>
+  <p>
+  Бул ыкмалар AutoCAD, ANSYS, SolidWorks сыяктуу
+  инженердик программалардын негизин түзөт.
+  </p>`;
+ }
+
+ if(type==="economy"){
+  info.innerHTML=`
+  <h3>Экономикада колдонулушу</h3>
+  <p>
+  Экономикада сандык анализ инфляцияны,
+  акчанын өсүшүн жана финансылык божомолдорду жүргүзүүдө колдонулат.
+  </p>
+  <p>
+  Так формула жок болгон учурларда
+  сандык моделдер аркылуу анализ жүргүзүлөт.
+  </p>`;
+ }
+
+ if(type==="it"){
+  info.innerHTML=`
+  <h3>IT жана жасалма интеллектте колдонулушу</h3>
+  <p>
+  Жасалма интеллектте сандык анализ
+  нейрондук тармактарды үйрөтүүдө,
+  оптимизация жүргүзүүдө жана
+  каталарды азайтууда колдонулат.
+  </p>
+  <p>
+  Компьютер миллиондогон эсептөөлөр аркылуу
+  туура чечимге жакындап барат.
+  </p>`;
+ }
+}
+</script>
+
+</body>
+</html>
